@@ -2,14 +2,16 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self'; font-src 'self'; connect-src 'self'; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="stylesheet" href="assets/compliance.css">
+<script src="assets/compliance.js" defer></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Just The Crumbs Ministries | Disaster relief out of Sumrall, Mississippi</title>
 <meta name="description" content="Just The Crumbs Ministries shows up after hurricanes, tornadoes and floods with hot meals, chainsaws and supplies. Based in Sumrall, Mississippi.">
 <link rel="icon" href="media/logo-mark.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,900&family=Inter:wght@400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+<link href="fonts/fonts.css" rel="stylesheet">
 <style>
 :root{
   --red:#9e1b1f; --red-deep:#6e0f13; --ink:#161414; --char:#221f1e;
@@ -108,7 +110,7 @@ nav.top .btn{padding:.7em 1.25em}
 .work .media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.08);transition:opacity .9s ease,transform 6s ease}
 .work .media img.on{opacity:1;transform:scale(1)}
 .work .media .cap{position:absolute;left:18px;bottom:16px;z-index:2;color:#fff;font:500 .8rem var(--sans);background:rgba(0,0,0,.5);padding:6px 12px;border-radius:999px}
-.work .steps .step{min-height:76vh;display:flex;flex-direction:column;justify-content:center;opacity:.25;transition:opacity .5s}
+.work .steps .step{min-height:76vh;display:flex;flex-direction:column;justify-content:center;opacity:.85;transition:opacity .5s}
 .work .steps .step.on{opacity:1}
 .work .step .num{font:700 .85rem var(--sans);color:var(--red);letter-spacing:.14em}
 .work .step h3{font-size:clamp(1.9rem,3.4vw,2.9rem);margin:.35em 0 .45em}
@@ -154,7 +156,7 @@ nav.top .btn{padding:.7em 1.25em}
 .verse::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at center,rgba(110,15,19,.72),rgba(20,8,8,.9))}
 .verse blockquote{position:relative;z-index:2;max-width:900px;padding:0 6vw}
 .verse blockquote p{font:500 clamp(1.9rem,4.4vw,3.6rem)/1.15 var(--serif);font-style:italic}
-.verse blockquote p .w{display:inline-block;opacity:.12;transition:opacity .4s}
+.verse blockquote p .w{display:inline-block;opacity:.45;transition:opacity .4s}
 .verse blockquote p .w.lit{opacity:1}
 .verse cite{display:block;margin-top:26px;font:600 .82rem var(--sans);letter-spacing:.2em;text-transform:uppercase;color:#f1c9c9;font-style:normal}
 
@@ -210,6 +212,7 @@ nav.top .btn{padding:.7em 1.25em}
 .contact p,.contact li{color:#e7e0dc;line-height:1.8;list-style:none}
 .contact .fine{margin-top:80px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:#8d8480;font-size:.82rem}
 .contact .ghostword{position:absolute;right:-2vw;bottom:-4vw;font:900 22vw/1 var(--serif);color:rgba(255,255,255,.03);pointer-events:none;white-space:nowrap}
+.contact .ghostword::before{content:attr(data-text)}
 @media(max-width:860px){.contact .grid{grid-template-columns:1fr}}
 
 /* sticky mobile donate */
@@ -220,6 +223,7 @@ nav.top .btn{padding:.7em 1.25em}
 </style>
 </head>
 <body>
+<a class="skip-link" href="#main">Skip to main content</a>
 <div id="progress"></div>
 
 <nav class="top" id="nav">
@@ -231,7 +235,7 @@ nav.top .btn{padding:.7em 1.25em}
       <li><a href="#latest">Where we've been</a></li>
       <li><a href="#help">How to help</a></li>
       <li><a href="#shirt">T-shirt</a></li>
-      <li><a class="btn btn-red" href="https://cash.app/$jtcministries" target="_blank" rel="noopener">Donate</a></li>
+      <li><a class="btn btn-red" href="https://cash.app/$jtcministries" target="_blank" rel="noopener noreferrer">Donate</a></li>
     </ul>
     <button class="menu-btn" id="menuBtn" aria-label="Open menu">Menu</button>
   </div>
@@ -244,12 +248,13 @@ nav.top .btn{padding:.7em 1.25em}
     <h1>When the storm passes, we <em>pull in</em> with hot food.</h1>
     <p>We're a small ministry out of Sumrall, Mississippi with a mobile kitchen, a few trailers, a lot of chainsaws and a whole bunch of volunteers who show up when a town is hurting.</p>
     <div class="ctas">
-      <a class="btn btn-red" href="https://cash.app/$jtcministries" target="_blank" rel="noopener">Give through Cash App</a>
+      <a class="btn btn-red" href="https://cash.app/$jtcministries" target="_blank" rel="noopener noreferrer">Give through Cash App</a>
       <a class="btn btn-ghost" href="#help">Volunteer with us</a>
     </div>
   </div>
   <div class="scroll-cue">Scroll</div>
 </header>
+<main id="main" tabindex="-1">
 
 <section class="story" id="story">
   <div class="wrap grid">
@@ -400,7 +405,7 @@ nav.top .btn{padding:.7em 1.25em}
         <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 21s-7-4.5-9.5-9A5.5 5.5 0 0 1 12 6a5.5 5.5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg></div>
         <h3>Give</h3>
         <p>Gas, groceries and propane keep the kitchen running. About a dollar and a half feeds one person a hot meal.</p>
-        <a class="link" href="https://cash.app/$jtcministries" target="_blank" rel="noopener">Donate on Cash App →</a>
+        <a class="link" href="https://cash.app/$jtcministries" target="_blank" rel="noopener noreferrer">Donate on Cash App →</a>
       </div>
       <div class="hc rv d1">
         <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21c0-4 3-6 7-6s7 2 7 6M17 11l2 2 4-4"/></svg></div>
@@ -418,7 +423,7 @@ nav.top .btn{padding:.7em 1.25em}
         <div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M2 12h20"/></svg></div>
         <h3>Pray</h3>
         <p>Honestly, this is the one we ask for most. Pray for the families we serve, our volunteers on the road, and that we'd reach the lost.</p>
-        <a class="link" href="https://www.facebook.com/justthecrumbsministries" target="_blank" rel="noopener">Follow along on Facebook →</a>
+        <a class="link" href="https://www.facebook.com/justthecrumbsministries" target="_blank" rel="noopener noreferrer">Follow along on Facebook →</a>
       </div>
     </div>
   </div>
@@ -454,8 +459,9 @@ nav.top .btn{padding:.7em 1.25em}
   </div>
 </section>
 
+</main>
 <footer class="contact" id="contact">
-  <div class="ghostword">Just the Crumbs</div>
+  <div class="ghostword" aria-hidden="true" data-text="Just the Crumbs"></div>
   <div class="wrap">
     <div class="big rv">Hurting town? Want to help? <em>Give us a call.</em></div>
     <div class="grid">
@@ -463,8 +469,8 @@ nav.top .btn{padding:.7em 1.25em}
         <h4>Reach us</h4>
         <p><a href="tel:6015226055">(601) 522-6055</a><br><a href="mailto:justthecrumbs21@gmail.com">justthecrumbs21@gmail.com</a></p>
         <div style="margin-top:24px;display:flex;gap:12px;flex-wrap:wrap">
-          <a class="btn btn-red" href="https://cash.app/$jtcministries" target="_blank" rel="noopener">Donate</a>
-          <a class="btn btn-ghost" href="https://www.facebook.com/justthecrumbsministries" target="_blank" rel="noopener">Facebook</a>
+          <a class="btn btn-red" href="https://cash.app/$jtcministries" target="_blank" rel="noopener noreferrer">Donate</a>
+          <a class="btn btn-ghost" href="https://www.facebook.com/justthecrumbsministries" target="_blank" rel="noopener noreferrer">Facebook</a>
         </div>
       </div>
       <div>
@@ -477,104 +483,12 @@ nav.top .btn{padding:.7em 1.25em}
       </div>
     </div>
     <div class="fine"><span>© 2026 Just The Crumbs Ministries. All rights reserved.</span><span>Feed the hungry. Help the hurting. Share the hope of Jesus.</span></div>
-  </div>
+  <p class="legal-links"><a href="privacy.html">Privacy policy</a> · <a href="accessibility.html">Accessibility</a></p>
+</div>
 </footer>
 
-<a class="btn btn-red mdonate" id="mdonate" href="https://cash.app/$jtcministries" target="_blank" rel="noopener">Donate to the next trip</a>
+<a class="btn btn-red mdonate" id="mdonate" href="https://cash.app/$jtcministries" target="_blank" rel="noopener noreferrer">Donate to the next trip</a>
 
-<script>
-(()=>{
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const nav = document.getElementById('nav'), prog = document.getElementById('progress');
-  const heroBg = document.getElementById('heroBg'), heroInner = document.getElementById('heroInner');
-  const pars = [...document.querySelectorAll('.par')];
-  const field = document.getElementById('field'), track = document.getElementById('track');
-  const fieldImgs = [...track.querySelectorAll('img')];
-  const mdonate = document.getElementById('mdonate');
-  const verse = document.getElementById('verseText');
-
-  // menu
-  document.getElementById('menuBtn').onclick = () => document.getElementById('menu').classList.toggle('open');
-  document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', () => document.getElementById('menu').classList.remove('open')));
-
-  // split verse into words
-  verse.innerHTML = verse.textContent.split(' ').map(w => `<span class="w">${w}</span>`).join(' ');
-  const words = [...verse.querySelectorAll('.w')];
-
-  // reveal
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.15});
-  document.querySelectorAll('.rv').forEach(el => io.observe(el));
-
-  // counters
-  const co = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return; co.unobserve(e.target);
-    const end = +e.target.dataset.count, t0 = performance.now();
-    const tick = t => { const p = Math.min(1,(t-t0)/1600); e.target.textContent = Math.round(end*(1-Math.pow(1-p,3))); if (p<1) requestAnimationFrame(tick); };
-    requestAnimationFrame(tick);
-  }), {threshold:.6});
-  document.querySelectorAll('[data-count]').forEach(el => co.observe(el));
-
-  // sticky work steps
-  const media = [...document.querySelectorAll('#workMedia img')], cap = document.getElementById('workCap');
-  const steps = [...document.querySelectorAll('.work .step')];
-  const so = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    steps.forEach(s => s.classList.toggle('on', s === e.target));
-    const i = e.target.dataset.i; media.forEach(m => m.classList.toggle('on', m.dataset.i === i));
-    cap.textContent = e.target.dataset.cap;
-  }), {rootMargin:'-45% 0px -45% 0px'});
-  steps.forEach(s => so.observe(s));
-
-  // field: size the section so vertical scroll drives horizontal travel
-  const sizeField = () => {
-    if (innerWidth <= 760) { field.style.height = ''; return; }
-    const travel = track.scrollWidth - innerWidth + innerWidth*0.08;
-    field.style.height = (innerHeight + travel) + 'px';
-  };
-  addEventListener('resize', sizeField); addEventListener('load', sizeField); sizeField();
-
-  let ticking = false;
-  const onScroll = () => {
-    const y = scrollY, h = innerHeight;
-    nav.classList.toggle('solid', y > h*0.6);
-    prog.style.width = (y / (document.documentElement.scrollHeight - h) * 100) + '%';
-    mdonate.classList.toggle('show', y > h);
-    if (reduce) return;
-    // hero: slow zoom + content lift
-    if (y < h*1.2) {
-      const p = y / h;
-      heroBg.style.transform = `translateY(${y*0.35}px) scale(${1.05 + p*0.12})`;
-      heroInner.style.transform = `translateY(${y*-0.18}px)`;
-      heroInner.style.opacity = 1 - p*1.1;
-    }
-    // generic parallax
-    pars.forEach(el => {
-      const r = el.getBoundingClientRect(); if (r.bottom < -200 || r.top > h+200) return;
-      const c = (r.top + r.height/2 - h/2);
-      el.style.transform = `translateY(${c * +el.dataset.speed}px)`;
-    });
-    // horizontal track
-    if (innerWidth > 760) {
-      const r = field.getBoundingClientRect();
-      const travel = track.scrollWidth - innerWidth + innerWidth*0.08;
-      const p = Math.min(1, Math.max(0, -r.top / (r.height - h)));
-      track.style.transform = `translateX(${-p*travel}px)`;
-      fieldImgs.forEach(img => {
-        const ir = img.parentElement.getBoundingClientRect();
-        const c = (ir.left + ir.width/2 - innerWidth/2) / innerWidth;
-        img.style.transform = `scale(1.15) translateX(${c*-40}px)`;
-      });
-    }
-    // verse words light up
-    const vr = verse.getBoundingClientRect();
-    const vp = Math.min(1, Math.max(0, (h*0.85 - vr.top) / (h*0.6)));
-    const lit = Math.round(vp * words.length);
-    words.forEach((w,i) => w.classList.toggle('lit', i < lit));
-  };
-  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(() => { onScroll(); ticking = false; }); } }, {passive:true});
-  onScroll();
-  if (reduce) words.forEach(w => w.classList.add('lit'));
-})();
-</script>
+<script src="js/index.js"></script>
 </body>
 </html>
